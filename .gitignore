@@ -1,0 +1,13 @@
+# Salida generada por scripts/build.py
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS / editores
+.DS_Store
+.idea/
+.vscode/

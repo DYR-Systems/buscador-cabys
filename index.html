@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador CABYS · Catálogo de Bienes y Servicios de Costa Rica</title>
+  <meta name="description" content="Busca códigos CABYS por número o descripción. Catálogo completo de bienes y servicios de Costa Rica con impuesto, ruta de categorías, notas explicativas e historial de cambios.">
+  <meta name="theme-color" content="#0c6e69">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#searchInput">Saltar al buscador</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" width="42" height="42" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Buscador CABYS</span>
+          <span class="brand-sub">Catálogo de Bienes y Servicios · Costa Rica</span>
+        </span>
+      </a>
+      <div class="header-meta" aria-label="Datos del catálogo">
+        <span class="meta-pill"><span class="meta-dot" aria-hidden="true"></span>Catálogo 2025-04-01</span>
+        <span class="meta-pill meta-pill-strong">20 506 códigos</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Consulta rápida, sin registros</p>
+        <h1>Encuentra el código CABYS de cualquier bien o servicio</h1>
+        <p class="hero-sub">Busca por número de código o por descripción. Consulta el impuesto, la ruta de categorías, las notas explicativas y el historial de cambios.</p>
+      </div>
+
+      <form class="search-form" id="searchForm" role="search" autocomplete="off" novalidate>
+        <label class="sr-only" for="searchInput">Buscar código o descripción CABYS</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
+          </svg>
+          <input
+            id="searchInput"
+            name="q"
+            type="search"
+            placeholder="Ej. 0111100000100, arroz, servicio de internet…"
+            aria-label="Buscar código o descripción CABYS"
+            aria-controls="resultsList"
+            aria-describedby="resultsCount"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button type="button" class="search-clear" id="searchClear" aria-label="Borrar búsqueda" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="search-controls">
+          <label class="control control-select" for="taxFilter">
+            <span class="control-label">Impuesto</span>
+            <select id="taxFilter" name="tax">
+              <option value="">Todos (20 506)</option>
+              <option value="13">13% (9 291)</option>
+              <option value="4">4% (4 618)</option>
+              <option value="2">2% (4 878)</option>
+              <option value="1">1% (831)</option>
+              <option value="exento">Exento (885)</option>
+              <option value="na">N/A (3)</option>
+            </select>
+          </label>
+
+          <label class="control control-toggle" for="schoolToggle">
+            <input type="checkbox" id="schoolToggle" name="util">
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="control-label">Útiles escolares <span class="control-count">91</span></span>
+          </label>
+
+          <button type="button" class="clear-all" id="clearAll" hidden>Limpiar todo</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <section class="results-pane" id="resultsPane" aria-label="Resultados de la búsqueda">
+      <div class="results-head" id="resultsHead">
+        <div>
+          <h2 class="results-title" id="resultsTitle">Explora por categoría</h2>
+          <p class="results-count" id="resultsCount" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div id="categoriesView" class="categories-view"></div>
+
+      <div id="resultsView" hidden>
+        <ul class="results-list" id="resultsList" aria-label="Códigos encontrados"></ul>
+        <div class="load-more-wrap">
+          <button type="button" class="load-more" id="loadMore" hidden>Mostrar más resultados</button>
+        </div>
+        <div class="empty-state" id="emptyState" hidden></div>
+      </div>
+    </section>
+
+    <aside class="detail-pane" id="detailPane" aria-label="Detalle del código CABYS">
+      <div class="detail-mobile-bar">
+        <button type="button" class="back-btn" id="detailBack">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m11 18-6-6 6-6"></path>
+          </svg>
+          <span>Volver a resultados</span>
+        </button>
+      </div>
+      <div class="detail-content" id="detailContent"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Fuente: catálogo CABYS (archivo <code>2025-04-01-catalogo-de-bienes-servicios-1.xlsx</code>). Sitio 100 % estático: sin base de datos ni servidor.</p>
+      <p>20 506 códigos · 817 con notas explicativas · 91 útiles escolares · 1 759 cambios registrados · Datos generados el 31/12/2026</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript" role="alert">
+      <strong>JavaScript es necesario.</strong> Este buscador filtra el catálogo directamente en tu navegador, sin servidor. Activa JavaScript para usar el buscador.
+    </div>
+  </noscript>
+
+  <script src="data/cabys.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

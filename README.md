@@ -2,6 +2,8 @@
 
 Buscador web del **Catálogo de Bienes y Servicios (CABYS)** de Costa Rica. Es un sitio **100 % estático**: no tiene base de datos, backend ni microservicios. El catálogo en Excel se convierte en un archivo de datos y la búsqueda se ejecuta por completo en el navegador.
 
+> **Repositorio:** <https://github.com/DiegoGarroF/buscador-cabys> · **Sitio (GitHub Pages):** <https://diegogarrof.github.io/buscador-cabys/>
+>
 > **Demo local:** `python -m http.server 8000 --directory dist` y abre <http://localhost:8000>.
 
 ## ¿Qué permite hacer?
@@ -48,6 +50,8 @@ buscador-cabys/
 Requisitos: Python 3.10 o superior (recomendado 3.12).
 
 ```bash
+git clone https://github.com/DiegoGarroF/buscador-cabys.git
+cd buscador-cabys
 python3 -m venv .venv
 source .venv/bin/activate          # En Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -82,23 +86,20 @@ El repositorio ya incluye el workflow `.github/workflows/pages.yml`, que en cada
 2. ejecuta `python scripts/build.py`,
 3. publica la carpeta `dist/` con las acciones oficiales de GitHub Pages.
 
-Pasos la primera vez:
+Para publicar cambios:
 
 ```bash
-git init
 git add .
-git commit -m "feat: buscador de códigos CABYS"
-git branch -M main
-git remote add origin https://github.com/<tu-usuario>/buscador-cabys.git
-git push -u origin main
+git commit -m "descripción del cambio"
+git push
 ```
 
-Luego, en GitHub:
+Si acabas de crear el repositorio o el sitio aún no está activo, en GitHub:
 
 1. Entra a **Settings → Pages**.
 2. En **Build and deployment → Source**, elige **GitHub Actions**.
-3. Espera a que termine el workflow **Deploy to GitHub Pages** (pestaña *Actions*).
-4. El sitio quedará en `https://<tu-usuario>.github.io/buscador-cabys/`.
+3. Haz push a `main` o ejecuta manualmente el workflow **Deploy to GitHub Pages** (pestaña *Actions*).
+4. El sitio quedará en <https://diegogarrof.github.io/buscador-cabys/>.
 
 Todas las rutas del sitio son relativas, por lo que funciona tanto en la raíz de un dominio propio como en un subdirectorio (`/buscador-cabys/`).
 

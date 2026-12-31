@@ -2,7 +2,7 @@
 
 Buscador web del **Catálogo de Bienes y Servicios (CABYS)** de Costa Rica. Es un sitio **100 % estático**: no tiene base de datos, backend ni microservicios. El catálogo en Excel se convierte en un archivo de datos y la búsqueda se ejecuta por completo en el navegador.
 
-> **Repositorio:** <https://github.com/DiegoGarroF/buscador-cabys> · **Sitio (GitHub Pages):** <https://diegogarrof.github.io/buscador-cabys/>
+> **Repositorio:** <https://github.com/DYR-Systems/buscador-cabys> · **Sitio (GitHub Pages):** <https://www.dyrsystems.com/buscador-cabys/>
 >
 > **Demo local:** `python -m http.server 8000 --directory dist` y abre <http://localhost:8000>.
 
@@ -50,7 +50,7 @@ buscador-cabys/
 Requisitos: Python 3.10 o superior (recomendado 3.12).
 
 ```bash
-git clone https://github.com/DiegoGarroF/buscador-cabys.git
+git clone https://github.com/DYR-Systems/buscador-cabys.git
 cd buscador-cabys
 python3 -m venv .venv
 source .venv/bin/activate          # En Windows: .venv\Scripts\activate
@@ -80,7 +80,7 @@ Cada ejecución reemplaza `dist/` por completo.
 
 ## Publicar en GitHub Pages
 
-El sitio está publicado en <https://diegogarrof.github.io/buscador-cabys/> mediante la rama `gh-pages`.
+El sitio está publicado en <https://www.dyrsystems.com/buscador-cabys/> (GitHub Pages con el dominio personalizado de DYR-Systems; la URL `https://dyr-systems.github.io/buscador-cabys/` redirige allí).
 
 El workflow `.github/workflows/pages.yml` se ejecuta en cada push a `main` y:
 
@@ -88,7 +88,7 @@ El workflow `.github/workflows/pages.yml` se ejecuta en cada push a `main` y:
 2. ejecuta `python scripts/build.py`,
 3. publica el contenido de `dist/` en la rama `gh-pages` (con un commit nuevo cada vez).
 
-GitHub Pages sirve automáticamente esa rama, por lo que no hay que activar nada más en **Settings → Pages** (la fuente es `gh-pages`, carpeta `/`).
+GitHub Pages sirve automáticamente esa rama, por lo que no hay que activar nada más en **Settings → Pages** (la fuente es `gh-pages`, carpeta `/`, con el dominio personalizado de DYR-Systems).
 
 Para publicar cambios:
 

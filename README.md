@@ -80,11 +80,15 @@ Cada ejecución reemplaza `dist/` por completo.
 
 ## Publicar en GitHub Pages
 
-El repositorio ya incluye el workflow `.github/workflows/pages.yml`, que en cada push a `main`:
+El sitio está publicado en <https://diegogarrof.github.io/buscador-cabys/> mediante la rama `gh-pages`.
+
+El workflow `.github/workflows/pages.yml` se ejecuta en cada push a `main` y:
 
 1. instala las dependencias de Python,
 2. ejecuta `python scripts/build.py`,
-3. publica la carpeta `dist/` con las acciones oficiales de GitHub Pages.
+3. publica el contenido de `dist/` en la rama `gh-pages` (con un commit nuevo cada vez).
+
+GitHub Pages sirve automáticamente esa rama, por lo que no hay que activar nada más en **Settings → Pages** (la fuente es `gh-pages`, carpeta `/`).
 
 Para publicar cambios:
 
@@ -94,12 +98,7 @@ git commit -m "descripción del cambio"
 git push
 ```
 
-Si acabas de crear el repositorio o el sitio aún no está activo, en GitHub:
-
-1. Entra a **Settings → Pages**.
-2. En **Build and deployment → Source**, elige **GitHub Actions**.
-3. Haz push a `main` o ejecuta manualmente el workflow **Deploy to GitHub Pages** (pestaña *Actions*).
-4. El sitio quedará en <https://diegogarrof.github.io/buscador-cabys/>.
+También puedes ejecutar el workflow manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**.
 
 Todas las rutas del sitio son relativas, por lo que funciona tanto en la raíz de un dominio propio como en un subdirectorio (`/buscador-cabys/`).
 
